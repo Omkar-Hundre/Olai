@@ -7,6 +7,10 @@
 [![React](https://img.shields.io/badge/React-v18.x-61dafb.svg)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-v5.x-blue.svg)](https://www.typescriptlang.org/)
 [![Playwright](https://img.shields.io/badge/Playwright-v1.x-45ba4b.svg)](https://playwright.dev/)
+[![Netlify Status](https://img.shields.io/badge/Netlify-Live%20Demo-00C7B7?logo=netlify)](https://olai-orchestration.netlify.app)
+
+> 🌐 **Live Interactive App**: [https://olai-orchestration.netlify.app](https://olai-orchestration.netlify.app)  
+> 🔑 **Demo Credentials**: Email: `demo@olai.dev` | Password: `Password123!` (or click **⚡ Instant Demo Access**)
 
 **OLAI (Open Line AI)** is an enterprise-grade, node-based multi-agent orchestration platform designed to replace traditional manual software development workflows with automated, prompt-driven AI pipelines. OLAI serves as a unified environment for chaining 50+ specialized nodes (AI reasoning, logic flow, API integrations, triggers, and media generation), featuring a zero-cost browser inferencing engine (`LLM_NOAPI_Automation`), local model execution (**Ollama**, **LM Studio**), and an instant application code exporter.
 
