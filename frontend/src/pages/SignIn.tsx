@@ -248,6 +248,26 @@ export const SignIn = () => {
               Sign In
             </Button>
 
+            <button
+              type="button"
+              onClick={() => {
+                login({
+                  id: 'demo-user-1',
+                  email: 'demo@olai.dev',
+                  phone: '919876543210',
+                  firstName: 'Demo',
+                  lastName: 'User',
+                  username: 'demouser',
+                  avatar: null,
+                  createdAt: new Date().toISOString(),
+                }, 'demo_token_netlify_123');
+                navigate('/dashboard');
+              }}
+              className="w-full py-2 px-3 mt-2 rounded text-xs font-medium border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 hover:text-blue-200 transition-all flex items-center justify-center gap-1.5 space-grotesk"
+            >
+              ⚡ Instant Demo Access (Explore Platform)
+            </button>
+
             <div className="relative my-3">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-white/10"></div>

@@ -3,7 +3,6 @@
  * Single-tab unified view with action selector and dynamic fields.
  */
 
-import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 
 interface ConfigPanelProps {
