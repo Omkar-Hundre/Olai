@@ -1,0 +1,120 @@
+{
+  "nodes": [
+    {
+      "id": "node_1",
+      "type": "triggers.whatsapp-trigger",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "settings": {
+          "triggerContact": "",
+          "pollingInterval": 5,
+          "messageLimit": 1
+        }
+      }
+    },
+    {
+      "id": "node_2",
+      "type": "ai.gemini",
+      "position": {
+        "x": 300,
+        "y": 0
+      },
+      "data": {
+        "settings": {
+          "action": "chat",
+          "prompt": "Classify the following WhatsApp message into one of these categories: High Interest, Medium Interest, Low Interest, or Not Related. A High Interest message clearly asks about services, pricing, booking, or consultation.\n\nRespond ONLY in JSON format:\n{\n  \"intent\": \"High Interest | Medium Interest | Low Interest | Not Related\"\n}\n\nMessage:\n{{trigger.text}}"
+        }
+      }
+    },
+    {
+      "id": "node_3",
+      "type": "logic.code",
+      "position": {
+        "x": 600,
+        "y": 0
+      },
+      "data": {
+        "settings": {
+          "code": "let intent = \"\";\n\ntry {\n  const parsed = input.data?.json || input.data || {};\n  intent = parsed.intent || \"\";\n} catch (e) {}\n\nif (intent === \"High Interest\") {\n  return { text: \"High Interest Lead\", data: { intent: intent, proceed: true } };\n}\n\nreturn { text: \"Lead Not Qualified\", data: { intent: intent, proceed: false } };"
+        }
+      }
+    },
+    {
+      "id": "node_4",
+      "type": "file-upload",
+      "position": {
+        "x": 900,
+        "y": -120
+      },
+      "data": {
+        "settings": {}
+      }
+    },
+    {
+      "id": "node_5",
+      "type": "tools.gmail-messenger",
+      "position": {
+        "x": 1200,
+        "y": -120
+      },
+      "data": {
+        "settings": {
+          "action": "send_email",
+          "to": "{{trigger.data.email}}",
+          "subject": "Our Services Brochure",
+          "body": "Hello,\n\nThank you for your interest in our services. Please find our brochure attached for more details.\n\nBest regards."
+        }
+      }
+    },
+    {
+      "id": "node_6",
+      "type": "tools.google-calendar",
+      "position": {
+        "x": 1200,
+        "y": 120
+      },
+      "data": {
+        "settings": {
+          "action": "create_event",
+          "title": "Quick Intro Call",
+          "startDate": "Next Tuesday",
+          "startTime": "11:00am",
+          "endTime": "11:30am",
+          "guests": "",
+          "location": "",
+          "description": "Introductory call with potential high-interest lead from WhatsApp."
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1-2",
+      "source": "node_1",
+      "target": "node_2"
+    },
+    {
+      "id": "e2-3",
+      "source": "node_2",
+      "target": "node_3"
+    },
+    {
+      "id": "e3-4",
+      "source": "node_3",
+      "target": "node_4"
+    },
+    {
+      "id": "e4-5",
+      "source": "node_4",
+      "target": "node_5"
+    },
+    {
+      "id": "e3-6",
+      "source": "node_3",
+      "target": "node_6"
+    }
+  ]
+}

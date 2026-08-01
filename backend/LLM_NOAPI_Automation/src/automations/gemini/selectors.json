@@ -1,0 +1,20 @@
+{
+    "url": "https://gemini.google.com/app",
+    "selectors": {
+        "input": "div.ql-editor[contenteditable=\"true\"]",
+        "sendButton": "button.send-button",
+        "response": "div.markdown.markdown-main-panel",
+        "responseImage": "generated-image img, single-image img, img.image.loaded, img.loaded[src*=\"googleusercontent.com\"], img[alt*=\"AI generated\"]",
+        "fileInput": "input[type=\"file\"]",
+        "toolsMenuBtn": "button[aria-haspopup=\"menu\"] mat-icon[data-mat-icon-name=\"page_info\"]",
+        "createImageMenuItem": "mat-icon[data-mat-icon-name=\"photo_prints\"]",
+        "deepResearchMenuItem": "mat-action-list button[role=\"menuitemcheckbox\"] mat-icon[data-mat-icon-name=\"travel_explore\"]",
+        "createVideoMenuItem": "mat-action-list button[role=\"menuitemcheckbox\"] mat-icon[data-mat-icon-name=\"movie\"]",
+        "createAudioMenuItem": "mat-action-list button[role=\"menuitemcheckbox\"] mat-icon[data-mat-icon-name=\"music_note\"]",
+        "newChatPromptBtn": "mat-dialog-container button:has-text(\"New chat\")",
+        "downloadImageBtn": "button[data-test-id=\"download-generated-image-button\"]",
+        "downloadVideoBtn": "button[aria-label=\"Download video\"], button[data-test-id=\"video-download-button\"], mat-icon[data-mat-icon-name=\"download\"]",
+        "uploadMenuBtn": "button:has(mat-icon[data-mat-icon-name=\"add_2\"]), button[aria-label*=\"Open upload\"], mat-icon[data-mat-icon-name=\"add_2\"]",
+        "uploadFileMenuItem": "button[data-test-id=\"local-images-files-uploader-button\"], .mat-mdc-list-item:has(mat-icon[data-test-id*=\"uploader-icon\"]), .mat-mdc-list-item:has-text(\"Upload files\")"
+    }
+}

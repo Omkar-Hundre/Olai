@@ -1,0 +1,9 @@
+{
+    "url": "https://linkedin.com/",
+    "selectors": {
+        "searchInput": ".search-global-typeahead__input",
+        "postBox": ".share-box-feed-entry__trigger",
+        "postEditor": ".ql-editor",
+        "postButton": ".share-actions__post-button"
+    }
+}

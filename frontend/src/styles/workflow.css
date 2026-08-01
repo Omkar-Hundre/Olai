@@ -1,0 +1,138 @@
+/* React Flow Custom Styles for OLAI Workflow Canvas */
+
+/* Make edges more visible and professional */
+.react-flow__edge-path {
+  stroke-width: 2;
+  stroke: #9333ea;
+}
+
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 5;
+  animation: dashdraw 0.5s linear infinite;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #a855f7;
+  stroke-width: 3;
+}
+
+@keyframes dashdraw {
+  from {
+    stroke-dashoffset: 10;
+  }
+}
+
+/* Connection line styling */
+.react-flow__connection-path {
+  stroke: #9333ea;
+  stroke-width: 2;
+}
+
+/* Handle styling */
+.react-flow__handle {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid #9333ea;
+  background: white;
+  transition: all 0.2s;
+}
+
+.react-flow__handle:hover {
+  width: 12px;
+  height: 12px;
+  border-width: 3px;
+}
+
+.react-flow__handle-connecting {
+  background: #9333ea;
+}
+
+.react-flow__handle-valid {
+  background: #10b981;
+  border-color: #10b981;
+}
+
+/* Controls styling */
+.react-flow__controls {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  background: white;
+  transition: background-color 0.2s;
+}
+
+.react-flow__controls-button:hover {
+  background: #f3f4f6;
+}
+
+.react-flow__controls-button svg {
+  fill: #374151;
+}
+
+/* Dark mode controls */
+.dark .react-flow__controls {
+  background: #1f2937;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .react-flow__controls-button {
+  background: #1f2937;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .react-flow__controls-button:hover {
+  background: #374151;
+}
+
+.dark .react-flow__controls-button svg {
+  fill: #d1d5db;
+}
+
+/* MiniMap styling */
+.react-flow__minimap {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dark .react-flow__minimap {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Selection box */
+.react-flow__selection {
+  background: rgba(147, 51, 234, 0.1);
+  border: 1px solid #9333ea;
+}
+
+/* Node selection ring */
+.react-flow__node.selected {
+  box-shadow: 0 0 0 2px #9333ea;
+}
+
+/* Smooth panning */
+.react-flow__pane {
+  cursor: grab;
+}
+
+.react-flow__pane:active {
+  cursor: grabbing;
+}
+
+/* Attribution (optional - can be hidden) */
+.react-flow__attribution {
+  opacity: 0.3;
+  font-size: 9px;
+}
+
+.react-flow__attribution:hover {
+  opacity: 0.6;
+}
+

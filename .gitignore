@@ -1,0 +1,50 @@
+# Dependency & Build outputs
+node_modules/
+dist/
+build/
+*.rar
+build.rar
+
+# Environment & Secrets files
+.env
+.env.*
+!.env.example
+*.env
+
+# Browser Profiles & Automation Sessions (LLM NO-API)
+browser_data/
+**/browser_data/
+whatsapp_media/
+**/whatsapp_media/
+
+# AI Model Weights & Storage
+models/
+**/models/
+
+# Temporary Storage & Local Data
+.storage/
+**/.storage/
+temp/
+**/temp/
+uploads/
+**/uploads/
+
+# Database files & SQLite stores
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Logs & System Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Sensitive PII & Data Exports
+*.csv
+wa.csv

@@ -1,0 +1,13 @@
+{
+    "url": "https://kite.zerodha.com/",
+    "selectors": {
+        "loginUser":    "#userid",
+        "loginPass":    "#password",
+        "loginButton":  "button[type='submit']",
+        "searchBox":    "input#search-input",
+        "firstResult":  ".search-result-item",
+        "quotePrice":   ".last-price",
+        "holdings":     ".holdings-table",
+        "orders":       ".order-table"
+    }
+}

@@ -1,0 +1,5 @@
+flask
+chromadb
+llama-cpp-python
+sentence-transformers
+huggingface_hub

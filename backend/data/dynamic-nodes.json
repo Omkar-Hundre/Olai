@@ -1,0 +1,225 @@
+{
+  "nodes": [
+    {
+      "id": "tools.youtube",
+      "label": "YouTube Search & Metadata",
+      "category": "Tools",
+      "icon": "🎥",
+      "description": "Search for YouTube videos and retrieve detailed video metadata",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "any",
+          "required": false,
+          "description": "Incoming data from upstream nodes"
+        }
+      ],
+      "outputs": [
+        { "name": "text", "type": "text", "description": "Text summary of the result" },
+        { "name": "files", "type": "any", "description": "Files from the result" },
+        { "name": "data", "type": "json", "description": "Complete result data object" }
+      ],
+      "settingsSchema": [
+        {
+          "key": "action",
+          "label": "Action",
+          "type": "select",
+          "default": "search_videos",
+          "options": [
+            {
+              "label": "Search Videos",
+              "value": "search_videos"
+            },
+            {
+              "label": "Get Video Details",
+              "value": "get_video_details"
+            }
+          ]
+        },
+        {
+          "key": "query",
+          "label": "Search Query",
+          "type": "text",
+          "placeholder": "e.g. funny cats"
+        },
+        {
+          "key": "maxResults",
+          "label": "Max Results",
+          "type": "number",
+          "placeholder": "10"
+        },
+        {
+          "key": "videoId",
+          "label": "Video ID",
+          "type": "text",
+          "placeholder": "dQw4w9WgXcQ"
+        },
+        {
+          "key": "includeStatistics",
+          "label": "Include Statistics",
+          "type": "toggle",
+          "placeholder": "true"
+        }
+      ],
+      "requiresInput": false,
+      "color": "#6366f1",
+      "_isDynamic": true,
+      "_config": {
+        "id": "tools.youtube",
+        "name": "YouTube Search & Metadata",
+        "category": "Tools",
+        "icon": "🎥",
+        "description": "Search for YouTube videos and retrieve detailed video metadata",
+        "handlerType": "api",
+        "serviceUrl": "https://www.googleapis.com/youtube/v3",
+        "actions": [
+          "search_videos",
+          "get_video_details"
+        ],
+        "fields": [
+          {
+            "key": "query",
+            "label": "Search Query",
+            "type": "text",
+            "placeholder": "e.g. funny cats"
+          },
+          {
+            "key": "maxResults",
+            "label": "Max Results",
+            "type": "number",
+            "placeholder": "10"
+          },
+          {
+            "key": "videoId",
+            "label": "Video ID",
+            "type": "text",
+            "placeholder": "dQw4w9WgXcQ"
+          },
+          {
+            "key": "includeStatistics",
+            "label": "Include Statistics",
+            "type": "toggle",
+            "placeholder": "true"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tools.hackernews",
+      "label": "Hacker News",
+      "category": "Tools",
+      "icon": "📰",
+      "description": "Fetches the top stories and scores from the Hacker News homepage.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "any",
+          "required": false,
+          "description": "Incoming data from upstream nodes"
+        }
+      ],
+      "outputs": [
+        { "name": "text", "type": "text", "description": "Text summary of the result" },
+        { "name": "files", "type": "any", "description": "Files from the result" },
+        { "name": "data", "type": "json", "description": "Complete result data object" }
+      ],
+      "settingsSchema": [
+        {
+          "key": "limit",
+          "label": "Story Limit",
+          "type": "number"
+        }
+      ],
+      "requiresInput": false,
+      "color": "#6366f1",
+      "_isDynamic": true,
+      "_config": {
+        "id": "tools.hackernews",
+        "name": "Hacker News",
+        "category": "Tools",
+        "icon": "📰",
+        "description": "Fetches the top stories and scores from the Hacker News homepage.",
+        "handlerType": "browser",
+        "serviceUrl": "https://news.ycombinator.com",
+        "actions": [
+          "get_top_stories"
+        ],
+        "fields": [
+          {
+            "key": "limit",
+            "label": "Story Limit",
+            "type": "number"
+          }
+        ],
+        "automationCode": "const AutomationBase = require('../../core/AutomationBase');\n\nclass HackerNewsAutomation extends AutomationBase {\n  constructor() {\n    super('hackernews');\n  }\n\n  getSupportedActions() {\n    return ['get_top_stories'];\n  }\n\n  async _execute(action, payload, workerIndex) {\n    const page = await this.getPage(workerIndex);\n    const limit = payload.limit || 10;\n\n    if (action === 'get_top_stories') {\n      await page.goto('https://news.ycombinator.com', { waitUntil: 'domcontentloaded' });\n      \n      const stories = await page.$$eval('.athing', (rows, limit) => {\n        return rows.slice(0, limit).map(row => {\n          const titleNode = row.querySelector('.titleline >坠 a') || row.querySelector('.titleline a');\n          const id = row.getAttribute('id');\n          const subtext = document.getElementById(`score_${id}`);\n          \n          return {\n            title: titleNode ? titleNode.innerText : 'No Title',\n            url: titleNode ? titleNode.href : '',\n            score: subtext ? subtext.innerText : '0 points'\n          };\n        });\n      }, limit);\n\n      return { success: true, data: { stories } };\n    }\n\n    throw new Error(`Action ${action} not supported`);\n  }\n}\n\nmodule.exports = HackerNewsAutomation;"
+      }
+    },
+    {
+      "id": "tools.arxiv",
+      "label": "Arxiv Paper Search",
+      "category": "Tools",
+      "icon": "📚",
+      "description": "Search and retrieve academic papers from Arxiv.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "any",
+          "required": false,
+          "description": "Incoming data from upstream nodes"
+        }
+      ],
+      "outputs": [
+        { "name": "text", "type": "text", "description": "Text summary of the result" },
+        { "name": "files", "type": "any", "description": "Files from the result" },
+        { "name": "data", "type": "json", "description": "Complete result data object" }
+      ],
+      "settingsSchema": [
+        {
+          "key": "action",
+          "label": "Action",
+          "type": "select",
+          "default": "search",
+          "options": [
+            {
+              "label": "Search",
+              "value": "search"
+            },
+            {
+              "label": "Get Details",
+              "value": "get_details"
+            }
+          ]
+        },
+        {
+          "key": "query",
+          "label": "Search Query",
+          "type": "text"
+        }
+      ],
+      "requiresInput": false,
+      "color": "#6366f1",
+      "_isDynamic": true,
+      "_config": {
+        "id": "tools.arxiv",
+        "name": "Arxiv Paper Search",
+        "category": "Tools",
+        "icon": "📚",
+        "description": "Search and retrieve academic papers from Arxiv.",
+        "handlerType": "browser",
+        "serviceUrl": "https://arxiv.org",
+        "actions": [
+          "search",
+          "get_details"
+        ],
+        "fields": [
+          {
+            "key": "query",
+            "label": "Search Query",
+            "type": "text"
+          }
+        ],
+        "automationCode": "const AutomationBase = require('../../core/AutomationBase');\n\nmodule.exports = class ArxivAutomation extends AutomationBase {\n\n  async _execute(action, payload, workerIndex) {\n    const page = await this.getPage(workerIndex);\n\n    if (action === 'search') {\n      return await this.searchPapers(page, payload);\n    }\n\n    if (action === 'get_details') {\n      return await this.getPaperDetails(page, payload);\n    }\n\n    throw new Error(`Unsupported action: ${action}`);\n  }\n\n  async searchPapers(page, payload) {\n    const query = payload.query;\n\n    await page.goto('https://arxiv.org/', { waitUntil: 'domcontentloaded' });\n\n    // Fill search box\n    try {\n      await page.fill('#query', query);\n    } catch (e) {\n      try {\n        await page.fill('input[name=\"query\"]', query);\n      } catch (err) {\n        const found = await this.discoverAndClick(page, 'the search input field');\n        if (!found.success) throw new Error('Search input not found.');\n        await page.keyboard.type(query);\n      }\n    }\n\n    // Click search button with fallback\n    try {\n      await page.click('button:has-text(\"Search\")');\n    } catch (e) {\n      const result = await this.discoverAndClick(page, 'the Search button');\n      if (!result.success) throw new Error('Could not find Search button.');\n    }\n\n    await page.waitForLoadState('networkidle');\n\n    const results = await page.evaluate(() => {\n      const items = Array.from(document.querySelectorAll('li.arxiv-result'));\n      return items.slice(0, 5).map(el => {\n        const title = el.querySelector('p.title')?.innerText?.trim() || '';\n        const link = el.querySelector('p.title a')?.href || '';\n        const authors = el.querySelector('p.authors')?.innerText || '';\n        const abstract = el.querySelector('span.abstract-full')?.innerText || '';\n\n        return { title, link, authors, abstract };\n      });\n    });\n\n    return { results };\n  }\n\n  async getPaperDetails(page, payload) {\n    const url = payload.url;\n\n    if (!url) throw new Error('Paper URL is required.');\n\n    await page.goto(url, { waitUntil: 'domcontentloaded' });\n\n    await page.waitForLoadState('networkidle');\n\n    const details = await page.evaluate(() => {\n      const title = document.querySelector('h1.title')?.innerText?.replace('Title:', '').trim() || '';\n      const authors = document.querySelector('.authors')?.innerText || '';\n      const abstract = document.querySelector('blockquote.abstract')?.innerText?.replace('Abstract:', '').trim() || '';\n      const pdf = document.querySelector('a[href*=\"/pdf/\"]')?.href || '';\n\n      return { title, authors, abstract, pdf };\n    });\n\n    return details;\n  }\n};"
+      }
+    }
+  ]
+}

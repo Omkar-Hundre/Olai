@@ -1,0 +1,8 @@
+{
+    "url": "https://notion.so/",
+    "selectors": {
+        "newPage": ".notion-sidebar-new-page-button",
+        "title": ".notion-page-content [contenteditable='true']",
+        "db": ".notion-scroller"
+    }
+}

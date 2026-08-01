@@ -1,0 +1,383 @@
+# LLM NO-API Automation API Documentation
+
+This API provides a unified interface to interact with various web applications (ChatGPT, Gemini, Claude, WhatsApp) via browser automation — including multi-agent parallel orchestration.
+
+## Base URL
+`http://localhost:6547`
+
+---
+
+## 1. List Available Models
+**Endpoint:** `GET /v1/models`
+
+```bash
+curl http://localhost:6547/v1/models
+```
+
+**Response:**
+```json
+{
+  "data": [
+    { "id": "chatgpt", "object": "model" },
+    { "id": "gemini", "object": "model" },
+    { "id": "claude", "object": "model" }
+  ]
+}
+```
+
+---
+
+## 2. General Execution (For WhatsApp & Future Plugins)
+**Endpoint:** `POST /v1/execute`
+
+Executes an action directly through a specific automation plugin.
+
+### A. WhatsApp: Send Message
+```bash
+curl -X POST http://localhost:6547/v1/execute \
+  -H "Content-Type: application/json" \
+  -d '{
+    "automation": "whatsapp",
+    "action": "send_message",
+    "payload": {
+      "to": "John Doe",
+      "text": "Hello, this is an automated message."
+    }
+  }'
+```
+
+### B2. WhatsApp: Get Contacts (from CSV)
+```bash
+curl -X POST http://localhost:6547/v1/execute \
+  -H "Content-Type: application/json" \
+  -d '{
+    "automation": "whatsapp",
+    "action": "get_contacts"
+  }'
+```
+
+### B3. WhatsApp: Sync Contacts (Scrape UI to CSV)
+```bash
+curl -X POST http://localhost:6547/v1/execute \
+  -H "Content-Type: application/json" \
+  -d '{
+    "automation": "whatsapp",
+    "action": "sync_contacts"
+  }'
+```
+
+### B4. WhatsApp: Get Messages
+```bash
+curl -X POST http://localhost:6547/v1/execute \
+  -H "Content-Type: application/json" \
+  -d '{
+    "automation": "whatsapp",
+    "action": "get_messages",
+    "payload": {
+      "contact": "John Doe",
+      "limit": 10
+    }
+  }'
+```
+```
+**Response includes `mediaFile` property for any automatically downloaded attachments.**
+
+**All Supported WhatsApp actions:**
+- `send_message`, `send_file`, `send_audio`, `get_chats`, `get_messages`, `search_contact`, `mark_read`, `reply_message`, `get_unread`, `bulk_send`, `get_contacts`, `sync_contacts`
+
+### C. Gmail: Send Email
+```bash
+curl -X POST http://localhost:6547/v1/execute \
+  -H "Content-Type: application/json" \
+  -d '{
+    "automation": "gmail",
+    "action": "send_email",
+    "payload": {
+      "to": "test@example.com",
+      "subject": "Hello from OLAI",
+      "body": "This was sent using the new UI automation plugin!"
+    }
+  }'
+```
+
+### D. Gmail: Get Inbox / Read
+```bash
+curl -X POST http://localhost:6547/v1/execute \
+  -H "Content-Type: application/json" \
+  -d '{
+    "automation": "gmail",
+    "action": "get_inbox",
+    "payload": {
+      "limit": 5
+    }
+  }'
+
+# Read specific email body by index from the inbox/search results
+curl -X POST http://localhost:6547/v1/execute \
+  -H "Content-Type: application/json" \
+  -d '{
+    "automation": "gmail",
+    "action": "read_email",
+    "payload": {
+      "index": 0
+    }
+  }'
+```
+
+**All Supported Gmail actions:**
+- `send_email`, `get_inbox`, `search_email`, `read_email`
+
+### E. Google Calendar: Schedule & Events
+```bash
+# Create a new event
+curl -X POST http://localhost:6547/v1/execute \
+  -H "Content-Type: application/json" \
+  -d '{
+    "automation": "google_calendar",
+    "action": "create_event",
+    "payload": {
+      "title": "Team Sync",
+      "startDate": "Mar 10, 2026",
+      "startTime": "10:00am",
+      "endTime": "11:00am",
+      "guests": "test@example.com",
+      "description": "Weekly catchup"
+    }
+  }'
+
+# Get todays schedule
+curl -X POST http://localhost:6547/v1/execute \
+  -H "Content-Type: application/json" \
+  -d '{
+    "automation": "google_calendar",
+    "action": "get_schedule"
+  }'
+
+# Delete an event
+curl -X POST http://localhost:6547/v1/execute \
+  -H "Content-Type: application/json" \
+  -d '{
+    "automation": "google_calendar",
+    "action": "delete_event",
+    "payload": {
+      "textMatch": "Team Sync"
+    }
+  }'
+```
+
+---
+
+## 3. Chat Completions (Single AI Agent)
+**Endpoint:** `POST /v1/chat/completions`
+
+Sends a single prompt to a single model using the default profile (Profile 0).
+
+### A. Simple Text Prompt (JSON)
+```bash
+curl -X POST http://localhost:6547/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "chatgpt",
+    "prompt": "Explain quantum physics in one sentence."
+  }'
+```
+
+### B. Multi-modal Prompt (Form-Data)
+```bash
+curl -X POST http://localhost:6547/v1/chat/completions \
+  -F "model=gemini" \
+  -F "prompt=What is in this image?" \
+  -F "files=@/path/to/your/image.jpg" \
+  -F "files=@/path/to/another/document.pdf"
+```
+
+### C. Node.js Example (form-data)
+```javascript
+const axios = require('axios');
+const FormData = require('form-data');
+const fs = require('fs');
+
+async function getCompletion() {
+  const form = new FormData();
+  form.append('model', 'claude');
+  form.append('prompt', 'Analyze this data and return as JSON.');
+  form.append('files', fs.createReadStream('./data.png'));
+
+  try {
+    const response = await axios.post('http://localhost:6547/v1/chat/completions', form, {
+      headers: form.getHeaders()
+    });
+    console.log('Response:', response.data);
+  } catch (error) {
+    console.error('Error:', error.response?.data || error.message);
+  }
+}
+
+getCompletion();
+```
+
+---
+
+## Response Structure (Single Agent)
+```json
+{
+  "model": "claude",
+  "text": "Extracted response text...",
+  "images": ["base64_or_src_url_1", "base64_or_src_url_2"],
+  "json": { "parsed": "object_if_found_in_markdown" }
+}
+```
+
+- **text**: The raw text response from the LLM.
+- **images**: Array of image sources found in the model's response.
+- **json**: If the model outputs a ```json block, it is automatically parsed into this field.
+
+---
+
+## 3. Multi-Agent Orchestration
+**Endpoint:** `POST /v1/orchestrate`
+
+Run multiple prompts across multiple models **simultaneously** using pre-configured browser profiles.
+
+### Worker Limit & Queuing
+- **Hard cap: 4 workers** (1 default + 3 extra profiles).
+- If total tasks exceed 4, they are **automatically queued** and processed in batches.
+- **Always-Visible Mode**: Browser windows open automatically (no longer headless).
+
+### Request Body
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `tasks` | array | Yes | Array of task objects (see below) |
+
+### Task Object
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `model` | string | Yes | One of: `chatgpt`, `gemini`, `claude` |
+| `prompt` | string | Yes | The text prompt to send |
+| `quantity` | number | No | Number of parallel workers (default: 1, max: 6 total across all tasks) |
+| `filePaths` | string[] | No | Array of file paths to upload |
+
+### Example Request (within limit)
+```bash
+curl -X POST http://localhost:6547/v1/orchestrate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tasks": [
+      { "model": "chatgpt", "prompt": "Write a haiku about the ocean.", "quantity": 3 },
+      { "model": "gemini", "prompt": "Write a haiku about the mountains.", "quantity": 2 }
+    ]
+  }'
+```
+
+### Example Request (exceeds limit — auto-queued)
+```bash
+# 10 total tasks → Batch 1 (6 parallel) then Batch 2 (4 parallel)
+curl -X POST http://localhost:6547/v1/orchestrate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tasks": [
+      { "model": "chatgpt", "prompt": "Summarize this topic.", "quantity": 10 }
+    ]
+  }'
+```
+
+### Response Structure
+```json
+{
+  "results": [
+    { "model": "chatgpt", "workerIndex": 0, "status": "success", "text": "..." },
+    { "model": "chatgpt", "workerIndex": 1, "status": "success", "text": "..." },
+    { "model": "chatgpt", "workerIndex": 2, "status": "success", "text": "..." },
+    { "model": "gemini",  "workerIndex": 0, "status": "success", "text": "..." },
+    { "model": "gemini",  "workerIndex": 1, "status": "success", "text": "..." }
+  ]
+}
+```
+
+Results are returned **in order** — all batch 1 results first, then batch 2, etc.
+
+### How Workers Map to Profiles
+| Worker Index | Profile Used | Lifecycle |
+| :--- | :--- | :--- |
+| 0 | Default (`universal_profile`) | Always active (Visible) |
+| 1-3 | Extra Profiles (1-3) | Always active (Visible) |
+
+### Constraints & Rules
+1. **Profiles must be pre-configured.** Run `npm run setup-profiles` before use.
+2. **Hard cap: 4 workers.** Excess tasks are automatically queued.
+3. **Workers are persistent.** All 4 agents stay active (Always-Visible mode).
+4. **Different models CAN run in parallel** within the same profile.
+5. **Same model CANNOT run in parallel** within the same profile.
+6. **Rate limits apply per account.**
+
+---
+
+## 5. Worker/Profile Management
+
+### Open an Extra Profile (On-Demand)
+**Endpoint:** `GET /v1/manage/open?profile=<index>`
+
+Opens a browser window for the specified profile with all 3 model tabs.
+
+```bash
+curl "http://localhost:6547/v1/manage/open?profile=1"
+```
+
+**Response:**
+```json
+{ "message": "Profile 1 is now open with all 3 model tabs. Please log in manually." }
+```
+
+### Setup Wizard (Recommended)
+Use the interactive setup wizard to create and log in to multiple profiles at once:
+```bash
+npm run setup-profiles
+```
+- Enter the number of new profiles to create (or `0` to append one more).
+- Each profile opens one-at-a-time for manual login.
+
+### Check Worker Status
+**Endpoint:** `GET /v1/workers/status`
+
+```bash
+curl http://localhost:6547/v1/workers/status
+```
+
+**Response:**
+```json
+{
+  "agents": {
+    "0": { "tabs": ["chatgpt", "gemini", "claude"] },
+    "1": { "tabs": ["chatgpt", "gemini", "claude"] }
+  },
+  "alwaysActive": true,
+  "headless": false
+}
+```
+
+- `activeTimers`: Worker indices that have an active idle countdown.
+
+---
+
+## 6. Error Handling
+
+| Status Code | Meaning | Action |
+| :--- | :--- | :--- |
+| `200 OK` | Success | Process the response. |
+| `400 Bad Request` | Missing `model`, `prompt`, or invalid `tasks` array | Check your payload. |
+| `404 Not Found` | Model not supported | Check `/v1/models`. |
+| `500 Internal Error` | Browser automation or profile error | Check logs. Restart or re-login to affected profile. |
+
+---
+
+## 7. Quick Reference
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm start` | Start server (opens default profile with 3 tabs) |
+| `npm run setup-profiles` | Create & login to extra browser profiles |
+| `GET /v1/models` | List models |
+| `POST /v1/chat/completions` | Single agent call |
+| `POST /v1/orchestrate` | Multi-agent parallel call (auto-queues if >6 workers) |
+| `GET /v1/manage/open?profile=N` | Open extra profile for login |
+| `GET /v1/workers/status` | View active workers and idle timers |

@@ -1,0 +1,10 @@
+{
+  "huggingface_hub": true,
+  "transformers": true,
+  "torch": true,
+  "safetensors": true,
+  "accelerate": true,
+  "sentencepiece": true,
+  "protobuf": true,
+  "numpy": true
+}

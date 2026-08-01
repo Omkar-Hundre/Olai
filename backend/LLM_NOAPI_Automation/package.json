@@ -1,0 +1,24 @@
+{
+  "name": "llm_noapi_automation",
+  "version": "2.0.0",
+  "description": "Modular browser automation service — chatgpt, gemini, claude, and extensible for any web app",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "setup-profiles": "node setup_profiles.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@playwright/test": "^1.58.1",
+    "axios": "^1.13.4",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "multer": "^2.0.2",
+    "playwright": "^1.58.1"
+  }
+}

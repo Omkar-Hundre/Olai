@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* Smooth theme transitions for specific elements */
+  h1, h2, h3, h4, h5, h6, p, span, div, button, input, textarea, select {
+    transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                border-color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    @apply text-white antialiased;
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+    height: 100vh;
+    background: #050608;
+    position: relative;
+    transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body.light {
+    @apply bg-gray-50 text-gray-900;
+    background: #f9fafb;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('https://w0.peakpx.com/wallpaper/33/876/HD-wallpaper-earth-dark-galaxy-planet-space.jpg');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: rotate(-90deg) scale(2);
+    transform-origin: center center;
+    z-index: -1;
+    opacity: 1;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body.light::before {
+    opacity: 0;
+  }
+
+  #root {
+    @apply min-h-screen;
+    overflow: hidden;
+  }
+
+  .michroma-regular {
+    font-family: "Michroma", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .space-grotesk {
+    font-family: "Space Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+  }
+
+  /* Custom Scrollbar Styles */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Fix select dropdown text visibility in dark theme */
+  select {
+    color: inherit;
+  }
+
+  select option {
+    background-color: rgb(31, 41, 55);
+    color: white;
+  }
+
+  body.light select option {
+    background-color: rgb(249, 250, 251);
+    color: rgb(17, 24, 39);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400;
+  }
+
+  .glass-effect {
+    @apply shadow-xl border-l;
+    background: #0f141c;
+    transition: none;
+  }
+
+  .glass-card {
+    @apply border border-white/10 rounded-xl;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  body.light .glass-effect {
+    @apply bg-white border-l border-gray-200;
+  }
+
+  .input-cosmic {
+    @apply w-full pl-10 pr-4 py-1.5 bg-gray-900 border border-white/10 rounded-md
+           text-white text-sm placeholder-gray-500
+           focus:outline-none focus:ring-1 focus:ring-purple-500/50
+           transition-all duration-200;
+  }
+
+  .btn-cosmic {
+    @apply w-full px-4 py-2 bg-white text-black font-medium rounded-md text-sm
+           hover:bg-gray-200
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-cosmic-outline {
+    @apply w-full px-4 py-2 bg-transparent border border-white/30
+           text-white font-medium rounded-md text-sm
+           hover:bg-white/5 hover:border-white/50
+           transition-all duration-200;
+  }
+}
+

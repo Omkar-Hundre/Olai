@@ -1,0 +1,35 @@
+# Dependencies & Builds
+node_modules/
+dist/
+build/
+coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+*.env
+
+# Browser Profiles & Automation Sessions
+browser_data/
+LLM_NOAPI_Automation/browser_data/
+LLM_NOAPI_Automation/temp/
+LLM_NOAPI_Automation/uploads/
+LLM_NOAPI_Automation/whatsapp_media/
+
+# Runtime Storage & Files
+.storage/
+temp/
+uploads/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Logs & Editor settings
+*.log
+.DS_Store
+.vscode/
+.idea/

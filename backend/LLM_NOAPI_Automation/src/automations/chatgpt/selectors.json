@@ -1,0 +1,14 @@
+{
+    "url": "https://chatgpt.com/",
+    "selectors": {
+        "input": "#prompt-textarea",
+        "sendButton": "button[data-testid=\"send-button\"]",
+        "response": "article[data-turn=\"assistant\"]",
+        "responseImage": "img[alt=\"Generated image\"][style*=\"opacity: 1\"], img[alt^=\"DALL·E\"]",
+        "fileInput": "input[type=\"file\"][multiple]",
+        "stopButton": "button[aria-label=\"Stop generating\"]",
+        "plusMenuBtn": "button[data-testid=\"composer-plus-btn\"]",
+        "moreBtn": "[role=\"menuitem\"]:has-text(\"More\")",
+        "downloadImageBtn": "button[aria-label=\"Download this image\"]"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "url": "https://calendar.google.com/calendar/u/0/r?pli=1",
+    "selectors": {
+        "createMenuBtn": "div.ky5Rwe.T2watc.rxohvc",
+        "createBtnFallback": "div[jscontroller='IUkCmb']",
+        "createEventOption": "li[data-key='event']",
+        "createTaskOption": "li[data-key='task_time_block']",
+        "moreOptionsBtn": "button.nYqxP",
+        "titleInput": "input[aria-label='Title']",
+        "startDateInput": "input[aria-label='Start date']",
+        "startTimeInput": "input[aria-label='Start time']",
+        "endDateInput": "input[aria-label='End date']",
+        "endTimeInput": "input[aria-label='End time']",
+        "allDayCheckbox": "input[aria-label='All day']",
+        "guestsInput": "input[aria-label='Guests'][placeholder='Add guests']",
+        "locationInput": "input[aria-label='Add location']",
+        "descriptionInput": "div[aria-label='Description']",
+        "saveBtn": "button[aria-label='Save']",
+        "sendInvitationBtn": "button[data-mdc-dialog-action='deA65']",
+        "eventChip": "div[jscontroller='NAKBTc'][data-eventid]"
+    }
+}

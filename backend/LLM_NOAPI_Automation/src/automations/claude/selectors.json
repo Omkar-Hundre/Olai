@@ -1,0 +1,9 @@
+{
+    "url": "https://claude.ai/new",
+    "selectors": {
+        "input": "div[data-testid=\"chat-input\"]",
+        "sendButton": "button[aria-label=\"Send message\"]",
+        "response": "div.font-claude-response",
+        "fileInput": "input[type=\"file\"]"
+    }
+}

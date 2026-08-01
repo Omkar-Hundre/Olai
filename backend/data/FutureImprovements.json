@@ -1,0 +1,426 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2026-03-12",
+  "overview": "OLAI Future Improvements Roadmap — transforming OLAI from a manual workflow builder into a full-stack automation platform with triggers, APIs, persistent storage, and auto-generated frontends.",
+
+  "improvements": [
+    {
+      "id": "FI-001",
+      "title": "Trigger Nodes & Stream Workflow Engine",
+      "priority": "critical",
+      "category": "core-engine",
+      "status": "planned",
+      "description": "Convert any node into a trigger node that runs workflows automatically without manual pressing (like n8n). Includes a 'Stream Workflow' toggle button on the canvas.",
+      "subFeatures": [
+        {
+          "id": "FI-001a",
+          "title": "WhatsApp Trigger Node",
+          "description": "Set a WhatsApp number (e.g., a fake OLAI number like 1232343451) as a permanent trigger. When a message is received on this number, it triggers the workflow chain. Users can command OLAI via WhatsApp to perform actions, trigger workflows, or even create new workflows based on message content.",
+          "implementation": "WebSocket listener on the WhatsApp automation service that emits events to the Playground engine. The engine matches the event to a registered trigger node and fires the downstream chain.",
+          "complexity": "high"
+        },
+        {
+          "id": "FI-001b",
+          "title": "Gmail Trigger Node",
+          "description": "Monitor Gmail inbox for new emails matching specific criteria (sender, subject, label). When a matching email arrives, trigger the workflow automatically.",
+          "implementation": "Gmail push notifications via Google Pub/Sub or periodic polling with configurable intervals.",
+          "complexity": "medium"
+        },
+        {
+          "id": "FI-001c",
+          "title": "Cron/Schedule Trigger Node",
+          "description": "Time-based triggers that fire workflows at specific intervals (every 5 minutes, daily at 9am, weekly on Mondays, etc.).",
+          "implementation": "node-cron or bull queue on the backend with WebSocket push to the frontend engine.",
+          "complexity": "medium"
+        },
+        {
+          "id": "FI-001d",
+          "title": "Webhook Trigger Node",
+          "description": "Expose a unique URL endpoint. When an external service sends a POST request to this URL, the workflow triggers with the incoming payload as input.",
+          "implementation": "Dynamic Express route registration per workflow. Each workflow gets a unique /api/webhooks/:workflowId endpoint.",
+          "complexity": "medium"
+        },
+        {
+          "id": "FI-001e",
+          "title": "File Watch Trigger Node",
+          "description": "Monitor a specific folder on the system. When a new file appears (e.g., a new PDF dropped into a folder), trigger the workflow with that file as input.",
+          "implementation": "chokidar or fs.watch on the backend with debounced event emissions.",
+          "complexity": "low"
+        }
+      ]
+    },
+
+    {
+      "id": "FI-002",
+      "title": "API Request Node (HTTP Client)",
+      "priority": "critical",
+      "category": "nodes",
+      "status": "planned",
+      "description": "A universal HTTP client node that can make GET, POST, PUT, PATCH, DELETE requests to any external API. Supports authentication methods (API Key, Bearer Token, OAuth2, Basic Auth), custom headers, query parameters, and request body (JSON, form-data, raw).",
+      "subFeatures": [
+        {
+          "id": "FI-002a",
+          "title": "Auth Management",
+          "description": "Store API keys and tokens securely. Support for API Key (header/query), Bearer Token, Basic Auth, and OAuth2 flows."
+        },
+        {
+          "id": "FI-002b",
+          "title": "Response Parser",
+          "description": "Auto-detect JSON/XML/CSV responses and parse them. Allow JSONPath or XPath selectors to extract specific data from the response."
+        },
+        {
+          "id": "FI-002c",
+          "title": "Request Templates",
+          "description": "Pre-built templates for popular APIs (Stripe, Notion, Slack, Discord, Twitter/X, GitHub, Shopify, etc.) to reduce setup time."
+        },
+        {
+          "id": "FI-002d",
+          "title": "Retry & Error Handling",
+          "description": "Configurable retry logic (exponential backoff), timeout settings, and conditional error branches (e.g., if 404, go to error handler node)."
+        }
+      ]
+    },
+
+    {
+      "id": "FI-003",
+      "title": "Data API Node (API Endpoint Generator)",
+      "priority": "high",
+      "category": "nodes",
+      "status": "planned",
+      "description": "Creates live REST API endpoints from the data flowing between nodes. Users can expose any node's output as a GET/POST API endpoint, enabling external apps and frontends to consume OLAI workflow data in real-time.",
+      "subFeatures": [
+        {
+          "id": "FI-003a",
+          "title": "Auto Endpoint Generation",
+          "description": "Each Data API node automatically generates a unique URL (e.g., /api/data/:endpointId) that serves the latest data from the connected node."
+        },
+        {
+          "id": "FI-003b",
+          "title": "Authentication Layer",
+          "description": "Optional API key protection for generated endpoints. Rate limiting and CORS configuration."
+        },
+        {
+          "id": "FI-003c",
+          "title": "Schema Documentation",
+          "description": "Auto-generate OpenAPI/Swagger documentation for each exposed endpoint based on the data shape."
+        },
+        {
+          "id": "FI-003d",
+          "title": "WebSocket Streaming",
+          "description": "Option to create a WebSocket endpoint that streams data updates in real-time as nodes execute."
+        }
+      ]
+    },
+
+    {
+      "id": "FI-004",
+      "title": "Auto Frontend Generator",
+      "priority": "high",
+      "category": "platform",
+      "status": "planned",
+      "description": "Automatically generates a frontend UI based on the Data API endpoints. The system understands the data shape, connection types, and API contracts to scaffold a fully functional web interface — dashboards, forms, tables, or chat UIs.",
+      "subFeatures": [
+        {
+          "id": "FI-004a",
+          "title": "Template Engine",
+          "description": "Pre-built frontend templates (Dashboard, Chat UI, Data Table, Form Builder, Kanban Board) that auto-bind to Data API endpoints."
+        },
+        {
+          "id": "FI-004b",
+          "title": "AI-Powered Layout",
+          "description": "Use AI to analyze the data shape and select the best UI components automatically (e.g., list of emails → table, single text → card, images → gallery)."
+        },
+        {
+          "id": "FI-004c",
+          "title": "Live Preview",
+          "description": "Embeddable iframe preview within the Playground that shows the generated frontend in real-time as nodes execute."
+        },
+        {
+          "id": "FI-004d",
+          "title": "Export & Deploy",
+          "description": "Export the generated frontend as a standalone React/HTML app or deploy it to a custom subdomain."
+        }
+      ]
+    },
+
+    {
+      "id": "FI-005",
+      "title": "Data Storage Node (Universal Persistent Store)",
+      "priority": "critical",
+      "category": "nodes",
+      "status": "planned",
+      "description": "A universal storage node that saves ALL incoming data (text, files, images, audio, JSON) sequentially in a Notion-like format. No action dropdown — it auto-detects the data type and appends it chronologically. Data persists across workflow runs and can be queried later.",
+      "subFeatures": [
+        {
+          "id": "FI-005a",
+          "title": "Auto-Type Detection",
+          "description": "Automatically detects if incoming data is text, image, audio, video, PDF, JSON, or CSV and stores it in the appropriate format."
+        },
+        {
+          "id": "FI-005b",
+          "title": "Sequential Append Mode",
+          "description": "Every execution appends new entries to the storage (like a Notion page). Previous data is never overwritten unless explicitly cleared."
+        },
+        {
+          "id": "FI-005c",
+          "title": "Query & Filter",
+          "description": "Built-in search and filter capabilities. Query stored data by type, date range, or content keywords."
+        },
+        {
+          "id": "FI-005d",
+          "title": "Export Options",
+          "description": "Export stored data as JSON, CSV, PDF report, or zip archive."
+        },
+        {
+          "id": "FI-005e",
+          "title": "Storage Backend",
+          "description": "SQLite for local use, with optional PostgreSQL/MongoDB for production deployments."
+        }
+      ]
+    },
+
+    {
+      "id": "FI-006",
+      "title": "Conditional / Branch Node",
+      "priority": "high",
+      "category": "nodes",
+      "status": "planned",
+      "description": "An IF/ELSE logic node that routes data to different downstream paths based on configurable conditions. Supports JavaScript expressions, regex matching, value comparisons, and data type checks.",
+      "subFeatures": [
+        {
+          "id": "FI-006a",
+          "title": "Visual Condition Builder",
+          "description": "Drag-and-drop condition builder with AND/OR logic groups. No code required for basic conditions."
+        },
+        {
+          "id": "FI-006b",
+          "title": "Multiple Outputs",
+          "description": "Support for multiple branches (IF/ELSE IF/ELSE) with named output ports."
+        }
+      ]
+    },
+
+    {
+      "id": "FI-007",
+      "title": "Error Handler Node",
+      "priority": "medium",
+      "category": "nodes",
+      "status": "planned",
+      "description": "Catches errors from any connected node and routes to a recovery path. Can send error alerts via WhatsApp/Gmail, retry the failed node, or execute a fallback workflow."
+    },
+
+    {
+      "id": "FI-008",
+      "title": "Workflow Templates & Marketplace",
+      "priority": "medium",
+      "category": "platform",
+      "status": "planned",
+      "description": "Pre-built workflow templates for common automation scenarios. Users can import, customize, and share workflows. Eventually a community marketplace.",
+      "templates": [
+        "Customer Support Bot (WhatsApp -> AI -> Gmail)",
+        "Social Media Monitor (API -> AI Analysis -> Notification)",
+        "Invoice Processor (Gmail -> PDF Parse -> Calendar + Storage)",
+        "Content Generator (Prompt -> AI -> Image Gen -> WhatsApp/Gmail)",
+        "Meeting Scheduler (WhatsApp Audio -> STT -> AI Extract -> Calendar)",
+        "Data Pipeline (CSV -> Loop -> AI Enrich -> Storage -> API Export)"
+      ]
+    },
+
+    {
+      "id": "FI-009",
+      "title": "Workflow Versioning & History",
+      "priority": "medium",
+      "category": "core-engine",
+      "status": "planned",
+      "description": "Git-like versioning for workflows. Every save creates a version. Users can rollback to previous versions, compare diffs, and fork workflows."
+    },
+
+    {
+      "id": "FI-010",
+      "title": "Multi-Workflow Orchestration",
+      "priority": "medium",
+      "category": "core-engine",
+      "status": "planned",
+      "description": "Allow workflows to call other workflows as sub-routines. A parent workflow can trigger child workflows, wait for their completion, and use their results."
+    },
+
+    {
+      "id": "FI-011",
+      "title": "Real-Time Collaboration",
+      "priority": "low",
+      "category": "platform",
+      "status": "planned",
+      "description": "Multiple users can edit the same workflow simultaneously (like Google Docs). Live cursors, conflict resolution, and role-based access control."
+    },
+
+    {
+      "id": "FI-012",
+      "title": "Analytics & Monitoring Dashboard",
+      "priority": "medium",
+      "category": "platform",
+      "status": "planned",
+      "description": "A dedicated dashboard showing workflow execution metrics: run count, success/failure rates, average execution time, data volume processed, error logs, and cost tracking for AI API usage."
+    },
+
+    {
+      "id": "FI-013",
+      "title": "Database Connector Nodes",
+      "priority": "high",
+      "category": "nodes",
+      "status": "planned",
+      "description": "Native connectors for popular databases: PostgreSQL, MySQL, MongoDB, SQLite, Redis, Firebase/Firestore. Supports read, write, update, delete operations with visual query builders."
+    },
+
+    {
+      "id": "FI-014",
+      "title": "Notification Hub Node",
+      "priority": "medium",
+      "category": "nodes",
+      "status": "planned",
+      "description": "A unified notification node that can send alerts via multiple channels simultaneously: Push notifications, SMS (Twilio), Slack, Discord, Telegram, Microsoft Teams."
+    },
+
+    {
+      "id": "FI-015",
+      "title": "AI Agent Node (Autonomous Multi-Step Reasoning)",
+      "priority": "high",
+      "category": "nodes",
+      "status": "planned",
+      "description": "An autonomous AI agent that can plan and execute multi-step tasks without pre-defined workflows. Given a goal (e.g., 'Research competitors and prepare a report'), it dynamically chains available tools and nodes to accomplish the task.",
+      "subFeatures": [
+        {
+          "id": "FI-015a",
+          "title": "Tool Access",
+          "description": "The agent can autonomously use any available node (Gmail, Calendar, API, Storage) as tools during execution."
+        },
+        {
+          "id": "FI-015b",
+          "title": "Memory & Context",
+          "description": "Maintains conversation history and task context across multiple interactions."
+        },
+        {
+          "id": "FI-015c",
+          "title": "Human-in-the-Loop",
+          "description": "Configurable approval checkpoints where the agent pauses and asks for human confirmation before proceeding with sensitive actions."
+        }
+      ]
+    },
+
+    {
+      "id": "FI-016",
+      "title": "Web Scraper Node",
+      "priority": "medium",
+      "category": "nodes",
+      "status": "planned",
+      "description": "Scrape data from any public website using CSS selectors or AI-powered content extraction. Supports pagination, authentication, and JavaScript-rendered pages via headless browser."
+    },
+
+    {
+      "id": "FI-017",
+      "title": "Transformer / Mapper Node",
+      "priority": "medium",
+      "category": "nodes",
+      "status": "planned",
+      "description": "Visual data transformation node with drag-and-drop field mapping. Map fields from one schema to another without writing code. Supports type conversion, string manipulation, and math operations."
+    },
+
+    {
+      "id": "FI-018",
+      "title": "Workflow Scheduler & Queue System",
+      "priority": "high",
+      "category": "core-engine",
+      "status": "planned",
+      "description": "Backend queue system (Bull/BullMQ) for managing workflow execution. Supports delayed jobs, priority queues, concurrency limits, and dead letter queues for failed workflows."
+    },
+
+    {
+      "id": "FI-019",
+      "title": "Mobile App (React Native / Flutter)",
+      "priority": "low",
+      "category": "platform",
+      "status": "future",
+      "description": "A mobile companion app for monitoring workflow status, receiving trigger notifications, and approving human-in-the-loop actions on the go."
+    },
+
+    {
+      "id": "FI-020",
+      "title": "Secrets Manager",
+      "priority": "high",
+      "category": "core-engine",
+      "status": "planned",
+      "description": "Centralized, encrypted secrets store for API keys, passwords, and tokens. Nodes reference secrets by name instead of storing them in plain text in settings."
+    },
+
+    {
+      "id": "FI-021",
+      "title": "Custom Node SDK",
+      "priority": "medium",
+      "category": "platform",
+      "status": "planned",
+      "description": "A developer SDK (npm package) for building custom OLAI nodes. Includes TypeScript types, testing utilities, and a CLI for scaffolding, building, and publishing nodes."
+    },
+
+    {
+      "id": "FI-022",
+      "title": "Voice Command Integration",
+      "priority": "low",
+      "category": "platform",
+      "status": "future",
+      "description": "Speak workflow instructions instead of typing. 'Hey OLAI, whenever I get a WhatsApp message about a meeting, add it to my calendar.' Uses the existing Audio Processor STT and AI prompt pipeline."
+    },
+
+    {
+      "id": "FI-023",
+      "title": "Batch Processing Mode",
+      "priority": "medium",
+      "category": "core-engine",
+      "status": "planned",
+      "description": "Process large datasets efficiently by batching loop iterations (e.g., process 10 items at a time instead of 1). Includes progress bars, ETA estimates, and pause/resume controls."
+    },
+
+    {
+      "id": "FI-024",
+      "title": "RAG (Retrieval-Augmented Generation) Node",
+      "priority": "high",
+      "category": "nodes",
+      "status": "planned",
+      "description": "A dedicated RAG node that indexes uploaded documents (PDFs, DOCX, TXT) into a vector store and enables semantic search. AI nodes can query this store for context-aware responses."
+    },
+
+    {
+      "id": "FI-025",
+      "title": "Workflow Export & Import (JSON/YAML)",
+      "priority": "medium",
+      "category": "core-engine",
+      "status": "planned",
+      "description": "Export entire workflows (nodes, edges, settings, triggers) as portable JSON or YAML files. Import workflows from files or URLs. Enables backup, migration, and sharing."
+    }
+  ],
+
+  "roadmapPhases": [
+    {
+      "phase": 1,
+      "name": "Foundation",
+      "timeline": "Next 2-4 weeks",
+      "items": ["FI-001", "FI-002", "FI-005", "FI-006", "FI-020"]
+    },
+    {
+      "phase": 2,
+      "name": "Data Platform",
+      "timeline": "4-8 weeks",
+      "items": ["FI-003", "FI-013", "FI-017", "FI-018", "FI-025"]
+    },
+    {
+      "phase": 3,
+      "name": "Intelligence Layer",
+      "timeline": "8-12 weeks",
+      "items": ["FI-004", "FI-015", "FI-016", "FI-024", "FI-023"]
+    },
+    {
+      "phase": 4,
+      "name": "Ecosystem",
+      "timeline": "12+ weeks",
+      "items": ["FI-007", "FI-008", "FI-009", "FI-010", "FI-011", "FI-012", "FI-014", "FI-021", "FI-022", "FI-019"]
+    }
+  ]
+}

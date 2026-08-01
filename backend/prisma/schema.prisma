@@ -1,0 +1,414 @@
+// Prisma Schema for OLAI Authentication
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  phone         String?  @unique
+  username      String?  @unique
+  password      String
+  firstName     String?
+  lastName      String?
+  avatar        String?
+
+  // OAuth fields
+  appleId       String?  @unique
+  googleId      String?  @unique
+
+  // Account status
+  isVerified    Boolean  @default(false)
+  isActive      Boolean  @default(true)
+
+  // Settings (stored as JSON)
+  notificationSettings String? // JSON string for notification preferences
+  securitySettings     String? // JSON string for security preferences
+
+  // Two-Factor Authentication
+  twoFactorEnabled Boolean  @default(false)
+  twoFactorSecret  String?  // TOTP secret key (encrypted)
+
+  // Timestamps
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  lastLoginAt   DateTime?
+  
+  // Relations (for future features)
+  sessions      Session[]
+  projects      Project[]
+  workflows     Workflow[]
+  activities    Activity[]
+  userModels    UserModel[]
+  apiKeys       APIKey[]
+  systemInfos   SystemInfo[]
+  downloadedModels DownloadedModel[]
+  activeDownloads ActiveDownload[]
+  fileStorage      FileStorage[]
+  uploadedFiles     UploadedFile[]
+
+  @@map("users")
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  token        String   @unique
+  refreshToken String?  @unique
+  expiresAt    DateTime
+  ipAddress    String?
+  userAgent    String?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  userId      String
+  type        String   @default("blank") // blank, template, imported
+  status      String   @default("active") // active, archived, deleted
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("projects")
+}
+
+model Workflow {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  userId      String
+  projectId   String?
+  type        String   @default("custom") // custom, rag, multi-agent, code-analysis
+  status      String   @default("draft") // draft, active, paused, completed, failed
+  config      String?  // JSON configuration
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  lastRunAt   DateTime?
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("workflows")
+}
+
+model Activity {
+  id          String   @id @default(uuid())
+  userId      String
+  type        String   // workflow, model, system, project, integration, plugin
+  title       String
+  description String?
+  metadata    String?  // JSON metadata
+  isRead      Boolean  @default(false)
+
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("activities")
+  @@index([userId, createdAt])
+}
+
+model UserModel {
+  id          String   @id @default(uuid())
+  userId      String
+  modelId     String   // Reference to global model
+  modelName   String
+  provider    String   // openai, anthropic, local, etc.
+  status      String   @default("available") // available, downloading, installed, error
+  config      String?  // JSON configuration (API keys, settings)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  lastUsedAt  DateTime?
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, modelId])
+  @@map("user_models")
+}
+
+// Global models table (shared across all users)
+model Model {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  displayName String
+  provider    String
+  category    String   // llm, embedding, vision, audio
+  description String?
+  size        String?  // Model size (e.g., "7B", "13B")
+  requirements String? // JSON requirements (RAM, GPU, etc.)
+  isLocal     Boolean  @default(false)
+  isPopular   Boolean  @default(false)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("models")
+}
+
+// API Keys table (encrypted storage for user API keys)
+model APIKey {
+  id          String   @id @default(uuid())
+  userId      String
+  provider    String   // openai, anthropic, google, huggingface, cohere, etc.
+  name        String   // User-friendly name for the key
+  keyType     String   // api_key, secret_key, access_token, client_id, etc.
+
+  // Encrypted fields
+  encryptedKey    String   // Encrypted API key
+  encryptedSecret String?  // Encrypted secret (for OAuth, etc.)
+  encryptedData   String?  // Additional encrypted data (JSON)
+
+  // Metadata
+  description String?
+  isActive    Boolean  @default(true)
+  lastUsedAt  DateTime?
+  expiresAt   DateTime?
+
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider, name])
+  @@index([userId, provider])
+  @@map("api_keys")
+}
+
+// System Information table (stores user's system specs)
+model SystemInfo {
+  id               String   @id @default(uuid())
+  userId           String
+  
+  // Basic system info
+  platform         String   // win32, darwin, linux
+  arch             String   // x64, arm64, etc.
+  hostname         String
+  uptime           Float    // in milliseconds
+  
+  // CPU information
+  cpuModel         String
+  cpuCores         Int
+  cpuSpeed         Float    // in MHz
+  cpuUsage         Float    // percentage
+  
+  // Memory information
+  memoryTotal      BigInt   // in bytes
+  memoryFree       BigInt   // in bytes
+  memoryUsed       BigInt   // in bytes
+  memoryUsage      Float    // percentage
+  
+  // Storage information
+  storageTotal     BigInt   // in bytes
+  storageFree      BigInt   // in bytes
+  storageUsed      BigInt   // in bytes
+  storageUsage     Float    // percentage
+  
+  // GPU information (optional)
+  gpuModel         String?
+  gpuMemory        BigInt?
+  gpuUsage         Float?
+  
+  // Network information
+  networkInterfaces String  // JSON array of network interfaces
+  
+  // OS information
+  osName           String
+  osVersion        String
+  osBuild          String
+  
+  // Node.js information
+  nodeVersion      String
+  nodePlatform     String
+  
+  // Timestamps
+  timestamp        DateTime @default(now())
+  
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, timestamp])
+  @@map("system_infos")
+}
+
+// Downloaded Models table (tracks all downloaded models including NLP models)
+model DownloadedModel {
+  id               String   @id @default(uuid())
+  userId           String
+
+  // Model identification
+  modelId          String   // Hugging Face model ID or custom ID
+  modelName        String
+  modelType        String   // nlp, text-to-image, text-generation, etc.
+  provider         String   @default("huggingface") // huggingface, local, custom
+
+  // Model details
+  description      String?
+  task             String?  // pipeline_tag from HF
+  size             BigInt   // in bytes
+
+  // File information
+  localPath        String   // Path where model is stored
+  fileName         String   // Model file name
+
+  // Status
+  status           String   @default("downloaded") // downloading, downloaded, active, error
+  isSystemModel    Boolean  @default(false) // True for NLP intent classifier
+
+  // Metadata
+  metadata         String?  // JSON metadata (version, config, etc.)
+
+  // Usage tracking
+  lastUsedAt       DateTime?
+  usageCount       Int      @default(0)
+
+  // Timestamps
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, modelId])
+  @@index([userId, modelType])
+  @@index([userId, isSystemModel])
+  @@map("downloaded_models")
+}
+
+// Active Downloads table (tracks ongoing downloads for persistence across restarts)
+model ActiveDownload {
+  id               String   @id @default(uuid())
+  userId           String
+  downloadId       String   @unique // Unique download session ID
+  
+  // Model information
+  modelId          String   // Hugging Face model ID
+  modelName        String
+  task             String   // Model task type
+  
+  // Download progress
+  progress         Int      @default(0) // 0-100
+  status           String   @default("pending") // pending, downloading, installing, completed, error
+  error            String?  // Error message if failed
+  
+  // Size information
+  downloadedSize   BigInt   @default(0) // in bytes
+  totalSize        BigInt   @default(0) // in bytes
+  estimatedSize    BigInt   @default(0) // in bytes
+  
+  // File information
+  localPath        String?  // Path where model will be stored
+  
+  // Process information
+  processId        Int?     // Python process ID (if running)
+  
+  // Timestamps
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  startedAt        DateTime?
+  completedAt      DateTime?
+  
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, status])
+  @@index([downloadId])
+  @@index([status, createdAt])
+  @@map("active_downloads")
+}
+
+// File Storage table (stores files saved by File Writer nodes)
+model FileStorage {
+  id               String   @id @default(uuid())
+  userId           String
+  nodeId           String   // The workflow node ID that saved this file
+  
+  // File identification
+  filename         String   // Original filename
+  displayName      String?  // User-friendly display name
+  
+  // File content and format
+  content          String   // File content (text, JSON, CSV, etc.)
+  format           String   @default("text/plain") // MIME type (text/plain, application/json, etc.)
+  encoding         String   @default("utf8") // utf8, utf16, ascii
+  
+  // File metadata
+  size             BigInt   // File size in bytes
+  metadata         String?  // JSON metadata (original input, settings, etc.)
+  
+  // Storage mode
+  storageMode      String   @default("database") // database, filesystem (future)
+  
+  // Status
+  status           String   @default("active") // active, archived, deleted
+  
+  // Timestamps
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  lastAccessedAt   DateTime?
+  
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, nodeId])
+  @@index([userId, createdAt])
+  @@index([nodeId])
+  @@map("file_storage")
+}
+
+// Uploaded File table (stores uploaded images, videos, documents, etc.)
+model UploadedFile {
+  id               String   @id @default(uuid())
+  userId           String
+  
+  // File identification
+  originalName     String   // Original filename from user
+  storedName       String   // Unique filename on server
+  displayName      String?  // User-friendly display name
+  
+  // File information
+  mimeType         String   // MIME type (image/jpeg, video/mp4, etc.)
+  fileType         String   // Type: image, video, audio, document, other
+  size             BigInt   // File size in bytes
+  
+  // Storage
+  filePath         String   // Path where file is stored on disk
+  url              String?  // Public URL (if available)
+  
+  // File metadata
+  dimensions       String?  // JSON string for width/height (for images/videos)
+  duration         Float?   // Duration in seconds (for audio/video)
+  thumbnail        String?  // Thumbnail path or base64
+  
+  // Metadata
+  metadata         String?  // JSON metadata (upload source, nodeId, etc.)
+  
+  // Status
+  status           String   @default("active") // active, archived, deleted
+  
+  // Timestamps
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  lastAccessedAt   DateTime?
+  
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, createdAt])
+  @@index([userId, fileType])
+  @@index([userId, status])
+  @@map("uploaded_files")
+}
+

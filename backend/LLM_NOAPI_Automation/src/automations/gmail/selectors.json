@@ -1,0 +1,22 @@
+{
+    "url": "https://mail.google.com/",
+    "selectors": {
+        "composeButton": "div[role=\"button\"][gh=\"cm\"]",
+        "toInput": "input[aria-label=\"To recipients\"]",
+        "subjectInput": "input[name=\"subjectbox\"]",
+        "bodyInput": "div[aria-label=\"Message Body\"][role=\"textbox\"]",
+        "sendButton": "div[role=\"button\"][aria-label*=\"Send\"]",
+        "attachFilesButton": "div[command=\"Files\"][role=\"button\"]",
+        "emailRow": "tr[role=\"row\"].zA",
+        "senderInRow": "span.zF",
+        "subjectInRow": "span.bog",
+        "snippetInRow": "span.y2",
+        "dateInRow": "td.xW span",
+        "unreadBadge": "tr.zE",
+        "searchInput": "input[aria-label=\"Search mail\"][name=\"q\"]",
+        "backToInboxButton": "div[aria-label=\"Back to Inbox\"][role=\"button\"]",
+        "readEmailBody": "div.a3s",
+        "readEmailSender": "span.gD",
+        "readEmailDate": "span.g3"
+    }
+}

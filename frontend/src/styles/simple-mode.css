@@ -1,0 +1,357 @@
+/* ─── Simple Mode — App-Like Interface ─────────────────────────────── */
+
+.simple-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+  overflow-y: auto;
+  padding: 2.5rem 2rem;
+  gap: 1.25rem;
+}
+
+/* ── Empty State ──────────────────────────────────────────────────── */
+
+.simple-app-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 3rem;
+}
+
+/* ── Pipeline Badge ───────────────────────────────────────────────── */
+
+.simple-app-pipeline {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.6rem 1.2rem;
+  border-radius: 100px;
+  max-width: 640px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Main App Card ────────────────────────────────────────────────── */
+
+.simple-app-card {
+  width: 100%;
+  max-width: 640px;
+  border-radius: 24px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  backdrop-filter: blur(24px);
+  transition: all 0.3s ease;
+}
+
+/* ── Input Area ───────────────────────────────────────────────────── */
+
+.simple-app-input-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.simple-app-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.5;
+}
+
+.simple-app-textarea {
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  border: 1.5px solid transparent;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 90px;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.simple-app-textarea:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+.simple-app-hint {
+  font-size: 0.65rem;
+  opacity: 0.3;
+  text-align: right;
+}
+
+/* ── Run Button ───────────────────────────────────────────────────── */
+
+.simple-app-run {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 16px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.25s ease;
+  letter-spacing: 0.01em;
+}
+
+.simple-app-run:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.25);
+}
+
+.simple-app-run:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.simple-app-run.stopping {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+}
+
+/* ── Error ─────────────────────────────────────────────────────────── */
+
+.simple-app-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  animation: fadeInUp 0.3s ease;
+}
+
+/* ── Output Panel ─────────────────────────────────────────────────── */
+
+.simple-app-output {
+  border-radius: 16px;
+  overflow: hidden;
+  animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.simple-app-output-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.simple-app-output-body {
+  padding: 1rem 1.2rem;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.simple-app-output-body pre {
+  padding: 0.8rem;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  overflow-x: auto;
+}
+
+.simple-app-output-body p {
+  margin: 0;
+}
+
+/* ── Toggle Button ────────────────────────────────────────────────── */
+
+.view-toggle {
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.view-toggle button {
+  padding: 0.5rem 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ══════════════ DARK THEME ══════════════ */
+
+.dark.simple-mode {
+  background: radial-gradient(ellipse at top, rgba(139, 92, 246, 0.04), transparent 60%),
+              linear-gradient(180deg, #080a0e 0%, #050608 100%);
+}
+
+.dark .simple-app-pipeline {
+  background: rgba(139, 92, 246, 0.08);
+  color: rgba(167, 139, 250, 0.8);
+  border: 1px solid rgba(139, 92, 246, 0.12);
+}
+
+.dark .simple-app-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.dark .simple-app-textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+}
+
+.dark .simple-app-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.dark .simple-app-run {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #fff;
+}
+
+.dark .simple-app-error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+.dark .simple-app-output {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dark .simple-app-output-header {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.dark .simple-app-output-body {
+  color: #cbd5e1;
+}
+
+.dark .simple-app-output-body pre {
+  background: rgba(0, 0, 0, 0.4);
+  color: #e2e8f0;
+}
+
+/* ══════════════ LIGHT THEME ══════════════ */
+
+.light.simple-mode {
+  background: linear-gradient(180deg, #faf9ff 0%, #f4f0ff 100%);
+}
+
+.light .simple-app-pipeline {
+  background: rgba(139, 92, 246, 0.06);
+  color: #7c3aed;
+  border: 1px solid rgba(139, 92, 246, 0.12);
+}
+
+.light .simple-app-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 40px rgba(100, 60, 200, 0.06);
+}
+
+.light .simple-app-textarea {
+  background: #f8f7fd;
+  border-color: #e5e1f0;
+  color: #1a1a2e;
+}
+
+.light .simple-app-textarea::placeholder {
+  color: #9ca3af;
+}
+
+.light .simple-app-run {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #fff;
+}
+
+.light .simple-app-error {
+  background: rgba(239, 68, 68, 0.06);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.12);
+}
+
+.light .simple-app-output {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+}
+
+.light .simple-app-output-header {
+  background: #f9f8fd;
+  color: #64748b;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.light .simple-app-output-body {
+  color: #334155;
+}
+
+.light .simple-app-output-body pre {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+/* ── Toggle Themes ─────────────────────────────────────────────────── */
+
+.dark .view-toggle {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .view-toggle button {
+  color: rgba(255, 255, 255, 0.4);
+  background: transparent;
+}
+
+.dark .view-toggle button.active {
+  background: rgba(139, 92, 246, 0.2);
+  color: #a78bfa;
+}
+
+.light .view-toggle {
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+}
+
+.light .view-toggle button {
+  color: #6b7280;
+  background: transparent;
+}
+
+.light .view-toggle button.active {
+  background: #fff;
+  color: #7c3aed;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}

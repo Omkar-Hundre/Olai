@@ -1,0 +1,8 @@
+{
+    "url": "https://slack.com/",
+    "selectors": {
+        "channelList": ".p-channel_sidebar__list",
+        "messageInput": ".ql-editor",
+        "sendButton": ".c-wysiwyg_container__send_button"
+    }
+}

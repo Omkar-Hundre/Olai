@@ -1,0 +1,8 @@
+{
+    "url": "https://github.com/",
+    "selectors": {
+        "repoList": "[itemprop='name codeRepository']",
+        "issueList": ".js-issue-row",
+        "issueTitle": ".js-navigation-open"
+    }
+}

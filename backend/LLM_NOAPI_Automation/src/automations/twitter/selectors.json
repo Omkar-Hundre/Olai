@@ -1,0 +1,8 @@
+{
+    "url": "https://twitter.com/",
+    "selectors": {
+        "trends": "[data-testid='trend']",
+        "tweetInput": "div[data-testid='tweetTextarea_0']",
+        "postButton": "div[data-testid='tweetButtonInline']"
+    }
+}

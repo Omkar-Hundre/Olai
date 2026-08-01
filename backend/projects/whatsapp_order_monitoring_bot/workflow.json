@@ -1,0 +1,61 @@
+{
+  "nodes": [
+    {
+      "id": "node_1",
+      "type": "triggers.whatsapp-trigger",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "settings": {
+          "triggerContact": "",
+          "triggerKeyword": "order",
+          "pollingInterval": 5,
+          "messageLimit": 1
+        }
+      }
+    },
+    {
+      "id": "node_2",
+      "type": "ai.chatgpt",
+      "position": {
+        "x": 320,
+        "y": 0
+      },
+      "data": {
+        "settings": {
+          "action": "chat",
+          "prompt": "You are an order monitoring assistant. Analyze the incoming WhatsApp message and extract order information. If the user is asking about order status, provide a helpful reply with order tracking details. Incoming message: {{triggers.whatsapp-trigger.data.messageText}}"
+        }
+      }
+    },
+    {
+      "id": "node_3",
+      "type": "tools.whatsapp-messenger",
+      "position": {
+        "x": 640,
+        "y": 0
+      },
+      "data": {
+        "settings": {
+          "action": "reply_message",
+          "contact": "{{triggers.whatsapp-trigger.data.contact}}",
+          "messageText": "{{ai.chatgpt.text}}"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1-2",
+      "source": "node_1",
+      "target": "node_2"
+    },
+    {
+      "id": "e2-3",
+      "source": "node_2",
+      "target": "node_3"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Persistent Browser Profiles & Sessions (Contains Login Cookies & Tokens)
+browser_data/
+
+# Temporary files & uploads
+temp/
+uploads/
+whatsapp_media/
+*.png
+*.jpg
+*.jpeg
+
+# Logs
+*.log
